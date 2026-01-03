@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ما هو رأيك الخفي؟ - شارك آرائك المجهولة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #f0abfc;
+            --light: #faf5ff;
+            --dark: #1e1b4b;
+            --text: #334155;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #fdf4ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .tagline {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .question-icon {
+            background-color: var(--light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            line-height: 1.4;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--light);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            background-color: #e9d5ff;
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            background-color: #ede9fe;
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .option-number {
+            background-color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(109, 40, 217, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .stats-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stats-icon {
+            background-color: #f0f9ff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0ea5e9;
+            font-size: 1.8rem;
+        }
+
+        .stats-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .stats-description {
+            color: var(--text);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .stat-item {
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .stat-percentage {
+            color: var(--primary-dark);
+        }
+
+        .stat-bar {
+            height: 20px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 10px;
+            transition: width 1.5s ease-out;
+        }
+
+        .total-responses {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .share-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .share-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .share-text {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .facebook-btn {
+            background-color: #1877F2;
+            color: white;
+        }
+
+        .facebook-btn:hover {
+            background-color: #166fe5;
+            transform: translateY(-3px);
+        }
+
+        .instagram-btn {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(193, 53, 132, 0.3);
+        }
+
+        .twitter-btn {
+            background-color: #1DA1F2;
+            color: white;
+        }
+
+        .twitter-btn:hover {
+            background-color: #1a8cd8;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text);
+            font-size: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .instructions {
+            background-color: #fefce8;
+            border: 1px solid #fde047;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #854d0e;
+        }
+
+        .instructions h3 {
+            color: #ca8a04;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-counter {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-top: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-user-secret"></i>
+                <span>ما هو رأيك الخفي؟</span>
+            </div>
+            <h1>شارك آرائك المجهولة</h1>
+            <p class="subtitle">أجب على أسئلة شخصية مثيرة للاهتمام بطريقة مجهولة وشاهد كيف أجاب الآخرون. اكتشف إن كنت الوحيد الذي يفكر بهذه الطريقة!</p>
+            <div class="tagline">شارك. قارن. اكتشف.</div>
+        </header>
+
+        <div class="main-content">
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h2 class="question-title">السؤال الحالي</h2>
+                </div>
+                
+                <div class="question-text" id="current-question">
+                    ما هو الشيء الذي تخجل من الاعتراف به لأصدقائك؟
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <div class="option" data-value="1">
+                        <div class="option-number">1</div>
+                        <div class="option-text">لدي عادة غريبة لا يعرفها أحد</div>
+                    </div>
+                    <div class="option" data-value="2">
+                        <div class="option-number">2</div>
+                        <div class="option-text">أغار من نجاح شخص قريب مني</div>
+                    </div>
+                    <div class="option" data-value="3">
+                        <div class="option-number">3</div>
+                        <div class="option-text">لا أستمتع ببعض الهوايات التي أدعي حبي لها</div>
+                    </div>
+                    <div class="option" data-value="4">
+                        <div class="option-number">4</div>
+                        <div class="option-text">أخشى الفشل أكثر مما أعترف</div>
+                    </div>
+                </div>
+                
+                <button class="submit-btn" id="submit-btn" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                    أرسل إجابتك المجهولة
+                </button>
+                
+                <div class="question-counter">
+                    <span id="current-question-number">1</span> من <span id="total-questions">5</span> أسئلة
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <div class="stats-header">
+                    <div class="stats-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h2 class="stats-title">إحصائيات الإجابات</h2>
+                </div>
+                
+                <p class="stats-description">إجابات المشاركين حتى الآن على هذا السؤال:</p>
+                
+                <div class="stats-container" id="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-label">
+                            <span>لدي عادة غريبة لا يعرفها أحد</span>
+                            <span class="stat-percentage" id="stat-1">42%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: 42%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-label">
+                            <span>أغار من نجاح شخص قريب مني</span>
+                            <span class="stat-percentage" id="stat-2">23%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: 23%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-label">
+                            <span>لا أستمتع ببعض الهوايات التي أدعي حبي لها</span>
+                            <span class="stat-percentage" id="stat-3">18%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: 18%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-label">
+                            <span>أخشى الفشل أكثر مما أعترف</span>
+                            <span class="stat-percentage" id="stat-4">17%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: 17%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="total-responses">
+                    <i class="fas fa-users"></i>
+                    <span id="total-responses">1248</span> شخص شاركوا في هذا السؤال
+                </div>
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <h2 class="share-title">شارك الموقع مع أصدقائك!</h2>
+            <p class="share-text">شجع أصدقاءك على المشاركة في هذا التحدي الممتع والمجهول. كلما زاد عدد المشاركين، أصبحت النتائج أكثر دقة وتشويقاً. انشر الرابط الآن على صفحاتك الاجتماعية!</p>
+            
+            <div class="share-buttons">
+                <button class="share-btn facebook-btn" id="share-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    مشاركة على فيسبوك
+                </button>
+                <button class="share-btn instagram-btn" id="share-instagram">
+                    <i class="fab fa-instagram"></i>
+                    مشاركة على إنستغرام
+                </button>
+                <button class="share-btn twitter-btn" id="share-twitter">
+                    <i class="fab fa-twitter"></i>
+                    مشاركة على تويتر
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-lightbulb"></i> كيف تجذب المزيد من الزوار عند نشر البوست؟</h3>
+                <p>1. استخدم عنوان جذاب مثل "اكتشف أسرار الآخرين! شارك في تحدٍ مجهول"</p>
+                <p>2. أضف لقطة شاشة مثيرة للاهتمام من الموقع تظهر إحصائيات مدهشة</p>
+                <p>3. تحدى أصدقاءك أن يجيبوا على الأسئلة ثم يقارنوا نتائجهم مع الآخرين</p>
+                <p>4. أدرج رابط الموقع في أول تعليق على البوست لضمان وضوح الرابط</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 "ما هو رأيك الخفي؟" - جميع الإجابات مجهولة المصدر ولا يتم تخزين أي بيانات شخصية</p>
+            <p>مصمم لجذب الفضول البشري ومشاركة الآراء دون خوف من الأحكام</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                id: 1,
+                text: "ما هو الشيء الذي تخجل من الاعتراف به لأصدقائك؟",
+                options: [
+                    "لدي عادة غريبة لا يعرفها أحد",
+                    "أغار من نجاح شخص قريب مني",
+                    "لا أستمتع ببعض الهوايات التي أدعي حبي لها",
+                    "أخشى الفشل أكثر مما أعترف"
+                ],
+                stats: [42, 23, 18, 17],
+                totalResponses: 1248
+            },
+            {
+                id: 2,
+                text: "ما هو أكثر قرار تندم عليه في حياتك؟",
+                options: [
+                    "دراستي أو مجالي المهني",
+                    "علاقة عاطفية فاشلة",
+                    "فرصة ضائعة للسفر أو العمل",
+                    "إهمال علاقة مع شخص عزيز"
+                ],
+                stats: [35, 28, 22, 15],
+                totalResponses: 985
+            },
+            {
+                id: 3,
+                text: "لو أصبحت مليونيراً فجأة، ما أول شيء ستفعله؟",
+                options: [
+                    "أسافر حول العالم",
+                    "أشتري منزلاً أحلامي",
+                    "أستثمر المال وأتقاعد",
+                    "أساعد عائلتي وأصدقائي"
+                ],
+                stats: [40, 25, 20, 15],
+                totalResponses: 1532
+            },
+            {
+                id: 4,
+                text: "ما هو أكثر شيء يخيفك في المستقبل؟",
+                options: [
+                    "الصحة وتقدم العمر",
+                    "الاستقرار المالي",
+                    "الوحدة وعدم وجود شريك",
+                    "فشل الأحلام والطموحات"
+                ],
+                stats: [30, 35, 20, 15],
+                totalResponses: 1120
+            },
+            {
+                id: 5,
+                text: "ما هو سر نجاحك الذي لا تخبر به أحداً؟",
+                options: [
+                    "حظي هو السبب الحقيقي",
+                    "أعاني من متلازمة المحتال",
+                    "أسرق الأفكار من الآخرين",
+                    "لا أعتقد أنني ناجح أصلاً"
+                ],
+                stats: [20, 45, 10, 25],
+                totalResponses: 876
+            }
+        ];
+
+        // العناصر الرئيسية
+        const currentQuestionElement = document.getElementById('current-question');
+        const optionsContainer = document.getElementById('options-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const currentQuestionNumberElement = document.getElementById('current-question-number');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const totalResponsesElement = document.getElementById('total-responses');
+        const statsContainer = document.getElementById('stats-container');
+        
+        // متغيرات التطبيق
+        let currentQuestionIndex = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        
+        // تهيئة التطبيق
+        function initApp() {
+            totalQuestionsElement.textContent = questions.length;
+            loadQuestion(currentQuestionIndex);
+            
+            // إضافة مستمعي الأحداث
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            submitBtn.addEventListener('click', handleSubmit);
+            
+            // أحداث مشاركة وسائل التواصل
+            document.getElementById('share-facebook').addEventListener('click', shareOnFacebook);
+            document.getElementById('share-instagram').addEventListener('click', shareOnInstagram);
+            document.getElementById('share-twitter').addEventListener('click', shareOnTwitter);
+        }
+        
+        // تحميل السؤال الحالي
+        function loadQuestion(questionIndex) {
+            const question = questions[questionIndex];
+            
+            currentQuestionElement.textContent = question.text;
+            currentQuestionNumberElement.textContent = questionIndex + 1;
+            
+            // تحديث الخيارات
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.setAttribute('data-value', index + 1);
+                
+                optionElement.innerHTML = `
+                    <div class="option-number">${index + 1}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', handleOptionClick);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث الإحصائيات
+            updateStats(question);
+            
+            // إعادة تعيين الزر
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> أرسل إجابتك المجهولة';
+            selectedOption = null;
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats(question) {
+            statsContainer.innerHTML = '';
+            totalResponsesElement.textContent = question.totalResponses.toLocaleString();
+            
+            question.options.forEach((option, index) => {
+                const percentage = question.stats[index];
+                
+                const statItem = document.createElement('div');
+                statItem.className = 'stat-item';
+                
+                statItem.innerHTML = `
+                    <div class="stat-label">
+                        <span>${option}</span>
+                        <span class="stat-percentage">${percentage}%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: ${percentage}%;"></div>
+                    </div>
+                `;
+                
+                statsContainer.appendChild(statItem);
+            });
+        }
+        
+        // التعامل مع اختيار خيار
+        function handleOptionClick(e) {
+            const optionElement = e.currentTarget;
+            
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            optionElement.classList.add('selected');
+            selectedOption = parseInt(optionElement.getAttribute('data-value'));
+            
+            // تفعيل زر الإرسال
+            submitBtn.disabled = false;
+        }
+        
+        // التعامل مع إرسال الإجابة
+        function handleSubmit() {
+            if (selectedOption === null) return;
+            
+            // حفظ إجابة المستخدم
+            userAnswers.push({
+                questionId: questions[currentQuestionIndex].id,
+                answer: selectedOption
+            });
+            
+            // تحديث الإحصائيات بشكل عشوائي (في التطبيق الحقيقي، ستكون هذه البيانات من الخادم)
+            updateStatsRandomly();
+            
+            // الانتقال إلى السؤال التالي أو إظهار النتائج
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                showResults();
+            }
+        }
+        
+        // تحديث الإحصائيات بشكل عشوائي (لمحاكاة مشاركات جديدة)
+        function updateStatsRandomly() {
+            const question = questions[currentQuestionIndex];
+            const newStats = [...question.stats];
+            
+            // زيادة نسبة الإجابة المختارة بشكل عشوائي
+            const increase = 2 + Math.floor(Math.random() * 5);
+            newStats[selectedOption - 1] += increase;
+            
+            // تقليل النسب الأخرى للحفاظ على المجموع 100%
+            const totalIncrease = increase;
+            const otherOptions = newStats.length - 1;
+            const decreasePerOption = Math.floor(totalIncrease / otherOptions);
+            
+            for (let i = 0; i < newStats.length; i++) {
+                if (i !== selectedOption - 1) {
+                    newStats[i] = Math.max(1, newStats[i] - decreasePerOption);
+                }
+            }
+            
+            // ضبط المجموع ليكون 100%
+            const sum = newStats.reduce((a, b) => a + b, 0);
+            const diff = 100 - sum;
+            if (diff !== 0) {
+                newStats[selectedOption - 1] += diff;
+            }
+            
+            // تحديث البيانات
+            question.stats = newStats;
+            question.totalResponses += Math.floor(Math.random() * 50) + 10;
+            
+            // إعادة رسم الإحصائيات
+            updateStats(question);
+        }
+        
+        // عرض النتائج النهائية
+        function showResults() {
+            currentQuestionElement.textContent = "شكراً لمشاركتك! لقد أكملت جميع الأسئلة.";
+            optionsContainer.innerHTML = `
+                <div style="text-align: center; padding: 30px;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 20px;">لقد شاركت في ${questions.length} أسئلة مجهولة!</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.2rem;">يمكنك الآن مشاركة الموقع مع أصدقائك لترى إن كانت إجاباتهم تشبه إجاباتك!</p>
+                    <div style="background-color: var(--light); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                        <h4><i class="fas fa-share-alt"></i> كلما شاركت أكثر، زادت دقة النتائج!</h4>
+                    </div>
+                </div>
+            `;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> اكتملت الأسئلة';
+            
+            // تحديث العداد ليعكس اكتمال الأسئلة
+            currentQuestionNumberElement.textContent = questions.length;
+        }
+        
+        // وظائف المشاركة على وسائل التواصل الاجتماعي
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent("شاركني في تحدٍ مجهول! أجب على أسئلة شخصية وشاهد كيف أجاب الآخرون. موقع رائع يستحق التجربة!");
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`, '_blank');
+        }
+        
+        function shareOnInstagram() {
+            alert("للمشاركة على إنستغرام، انسخ الرابط وأضفه إلى قصتك أو منشورك! نصيحة: أضف لقطة شاشة من الموقع لجذب المزيد من المشاركين.");
+            copyToClipboard(window.location.href);
+        }
+        
+        function shareOnTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent("شاركني في تحدٍ مجهول! موقع رائع يطرح أسئلة شخصية ويقارن إجاباتك مع الآخرين بشكل مجهول #رأي_خفي #تحدي_مجهول");
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+        }
+        
+        // نسخ النص إلى الحافظة
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            alert("تم نسخ رابط الموقع إلى الحافظة! يمكنك الآن مشاركته على إنستغرام.");
+        }
+        
+        // بدء التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
